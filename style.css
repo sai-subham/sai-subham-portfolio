@@ -1,0 +1,192 @@
+/* Custom Styles for Batman Portfolio */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #050505; /* Deep Noir */
+    color: #e5e7eb; /* Gray-200 */
+    cursor: none !important;
+}
+
+a, button, input, textarea, .bat-card {
+    cursor: none !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+::-webkit-scrollbar-thumb {
+    background: #1A1A1A;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #FFD700;
+}
+
+/* The Spotlight */
+.spotlight {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.08) 0%, rgba(255, 215, 0, 0.0) 25%, transparent 100%);
+    transition: background 0.1s ease;
+    mix-blend-mode: screen;
+}
+
+/* Bat-Card Glow Effects */
+.bat-card {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.bat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid transparent;
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.bat-card:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(255, 215, 0, 0.15),
+                inset 0 0 15px rgba(255, 215, 0, 0.05);
+}
+
+.bat-card:hover::before {
+    border-color: rgba(255, 215, 0, 0.8);
+}
+
+/* Glitch Effect */
+.glitch-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-wrapper::before,
+.glitch-wrapper::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+}
+
+.glitch-wrapper::before {
+    left: 2px;
+    text-shadow: -1px 0 #FFD700;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-wrapper::after {
+    left: -2px;
+    text-shadow: -1px 0 #e50000;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 83px, 0); }
+    5% { clip: rect(62px, 9999px, 73px, 0); }
+    10% { clip: rect(82px, 9999px, 94px, 0); }
+    15% { clip: rect(26px, 9999px, 58px, 0); }
+    20% { clip: rect(51px, 9999px, 80px, 0); }
+    25% { clip: rect(48px, 9999px, 36px, 0); }
+    30% { clip: rect(49px, 9999px, 55px, 0); }
+    35% { clip: rect(76px, 9999px, 14px, 0); }
+    40% { clip: rect(69px, 9999px, 38px, 0); }
+    45% { clip: rect(9px, 9999px, 60px, 0); }
+    50% { clip: rect(31px, 9999px, 48px, 0); }
+    55% { clip: rect(72px, 9999px, 5px, 0); }
+    60% { clip: rect(5px, 9999px, 88px, 0); }
+    65% { clip: rect(4px, 9999px, 94px, 0); }
+    70% { clip: rect(72px, 9999px, 78px, 0); }
+    75% { clip: rect(35px, 9999px, 40px, 0); }
+    80% { clip: rect(68px, 9999px, 12px, 0); }
+    85% { clip: rect(93px, 9999px, 10px, 0); }
+    90% { clip: rect(31px, 9999px, 65px, 0); }
+    95% { clip: rect(83px, 9999px, 93px, 0); }
+    100% { clip: rect(20px, 9999px, 58px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    5% { clip: rect(52px, 9999px, 74px, 0); }
+    10% { clip: rect(79px, 9999px, 85px, 0); }
+    15% { clip: rect(75px, 9999px, 5px, 0); }
+    20% { clip: rect(67px, 9999px, 61px, 0); }
+    25% { clip: rect(14px, 9999px, 79px, 0); }
+    30% { clip: rect(1px, 9999px, 66px, 0); }
+    35% { clip: rect(86px, 9999px, 30px, 0); }
+    40% { clip: rect(23px, 9999px, 98px, 0); }
+    45% { clip: rect(85px, 9999px, 72px, 0); }
+    50% { clip: rect(71px, 9999px, 75px, 0); }
+    55% { clip: rect(2px, 9999px, 48px, 0); }
+    60% { clip: rect(30px, 9999px, 16px, 0); }
+    65% { clip: rect(59px, 9999px, 50px, 0); }
+    70% { clip: rect(41px, 9999px, 62px, 0); }
+    75% { clip: rect(2px, 9999px, 82px, 0); }
+    80% { clip: rect(47px, 9999px, 73px, 0); }
+    85% { clip: rect(3px, 9999px, 27px, 0); }
+    90% { clip: rect(26px, 9999px, 55px, 0); }
+    95% { clip: rect(42px, 9999px, 97px, 0); }
+    100% { clip: rect(38px, 9999px, 49px, 0); }
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(10, 10, 10, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Boot Sequence Animations */
+@keyframes data-scroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+.animate-data-scroll {
+    animation: data-scroll 15s linear infinite;
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100px); }
+    100% { transform: translateY(100vh); }
+}
+
+.animate-scanline {
+    animation: scanline 3s linear infinite;
+}
+
+/* Scramble text styling */
+.scramble-text {
+    font-family: 'Space Mono', monospace;
+}
+
+/* Thunder animation */
+.flash-anim {
+    animation: thunder 0.4s ease-out;
+}
+
+@keyframes thunder {
+    0% { opacity: 0; }
+    10% { opacity: 0.8; }
+    20% { opacity: 0; }
+    30% { opacity: 0.5; }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+}

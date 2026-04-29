@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Batman - Portfolio</title>
+    <link rel="icon" href="batman-icon.webp" type="image/webp">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Devicon for Skill Logos -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <script>
+        // Force scroll to top before render
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+
+        // Ensure we are at the top, even if URL has a hash
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                window.scrollTo(0, 0);
+            }, 10);
+        });
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        noir: '#050505',
+                        slate: '#1A1A1A',
+                        grit: '#FFD700',
+                        vengeance: '#e50000',
+                    },
+                    fontFamily: {
+                        bebas: ['"Bebas Neue"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-noir text-gray-300 font-mono overflow-x-hidden selection:bg-grit selection:text-noir">
+
+    <!-- Custom Stylish Cursor -->
+    <div id="custom-cursor"
+        class="fixed pointer-events-none z-[9999] rounded-full w-2 h-2 bg-grit transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out hidden md:block">
+    </div>
+    <div id="custom-cursor-follower"
+        class="fixed pointer-events-none z-[9998] rounded-full w-8 h-8 border border-grit transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out hidden md:block">
+    </div>
+
+    <!-- Boot Sequence -->
+    <div id="boot-sequence"
+        class="fixed inset-0 z-[99999] bg-noir flex flex-col justify-center items-center font-mono text-base md:text-xl px-6 overflow-hidden">
+
+        <!-- Animated Background Grid -->
+        <div
+            class="absolute inset-0 z-0 bg-[linear-gradient(rgba(255,215,0,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,215,0,0.05)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none opacity-50">
+        </div>
+
+        <!-- Matrix/Hex Background Data -->
+        <div id="boot-bg-data"
+            class="absolute top-0 left-0 w-full h-[200%] z-0 opacity-[0.04] text-green-500 font-mono text-xs md:text-sm whitespace-pre-wrap break-all pointer-events-none overflow-hidden animate-data-scroll">
+        </div>
+
+        <!-- Moving Scanline -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <div class="w-full h-1 bg-grit/30 shadow-[0_0_20px_rgba(255,215,0,0.8)] animate-scanline"></div>
+        </div>
+
+        <div
+            class="max-w-3xl w-full text-left relative z-10 p-8 bg-black/60 backdrop-blur-md border border-gray-800/60 rounded-lg shadow-2xl">
+            <div id="boot-text-container" class="space-y-4">
+                <p id="boot-line-1" class="m-0 text-green-500 tracking-widest uppercase text-sm md:text-base"><span
+                        id="boot-cursor"
+                        class="inline-block w-2.5 h-4 md:h-5 bg-grit animate-pulse align-middle ml-1"></span></p>
+                <p id="boot-line-2" class="opacity-0 m-0 text-white tracking-widest md:text-2xl"></p>
+                <p id="boot-line-3" class="opacity-0 m-0 text-grit tracking-widest font-bold md:text-2xl"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="thunder-flash" class="fixed inset-0 pointer-events-none z-[1] bg-white opacity-0 mix-blend-overlay"></div>
+
+    <!-- Rain Canvas Background -->
+    <canvas id="rain-canvas" class="fixed inset-0 pointer-events-none z-[2] opacity-40"></canvas>
+
+    <!-- Spotlight -->
+    <div class="spotlight pointer-events-none fixed inset-0 z-50"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 bg-noir/80 backdrop-blur-md border-b border-slate transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#"
+                class="font-bebas text-3xl tracking-widest text-grit hover:text-white transition-colors">BAT_DEV</a>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-bold">
+                <a href="#about" class="hover:text-grit transition-colors">Dossier</a>
+                <a href="#projects" class="hover:text-grit transition-colors">Bat-Files</a>
+                <a href="#skills" class="hover:text-grit transition-colors">Gadgets</a>
+                <a href="#experience" class="hover:text-grit transition-colors">Log</a>
+                <a href="#contact" class="hover:text-grit transition-colors">Signal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+
+        <!-- Hero Section -->
+        <section id="hero"
+            class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+            <div class="z-10 backdrop-blur-sm bg-black/30 p-8 rounded-xl border border-gray-800/50">
+                <p class="text-grit text-sm tracking-[0.3em] mb-4 uppercase reveal-text">Hey, I'm Sai Subham</p>
+                <h1 class="font-bebas text-7xl md:text-9xl text-white tracking-widest mb-6 glitch-wrapper"
+                    data-text="THE DARK DEVELOPER">THE DARK DEVELOPER</h1>
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-300 mb-10 reveal-text font-bold">I am not a
+                    hero. I am a Developer.<br><span class="font-normal text-gray-400">Crafting high-performance,
+                        tactical web experiences in the shadows.</span></p>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center opacity-50 animate-pulse">
+                <span class="text-xs uppercase tracking-widest mb-2">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-grit to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="w-full md:w-1/2 reveal-element">
+                    <h2 class="font-bebas text-5xl md:text-7xl text-white mb-6 tracking-wide">Tactical <span
+                            class="text-grit">Dossier</span></h2>
+                    <div class="h-[1px] w-full bg-gradient-to-r from-grit to-transparent mb-8"></div>
+                    <div class="space-y-6 text-gray-400">
+                        <p>Subject is currently developing expertise in modern web technologies, problem-solving, and
+                            system design. Focused on strengthening foundations in Data Structures, Algorithms, and
+                            backend development.</p>
+                        <p>Operates with a growth mindset—learning, building, and refining skills through real-world
+                            projects and hackathons. Aims to deliver efficient, scalable, and practical solutions.</p>
+                        <div class="flex gap-4 pt-4">
+                            <div class="bg-slate p-4 rounded border border-gray-800 bat-card flex-1 text-center">
+                                <span class="block text-3xl font-bebas text-grit mb-2">2+</span>
+                                <span class="text-xs uppercase tracking-widest">Years Active<br><span
+                                        class="text-[10px] text-gray-500">(Learning & Building)</span></span>
+                            </div>
+                            <div class="bg-slate p-4 rounded border border-gray-800 bat-card flex-1 text-center">
+                                <span class="block text-3xl font-bebas text-grit mb-2">3+</span>
+                                <span class="text-xs uppercase tracking-widest">Projects<br><span
+                                        class="text-[10px] text-gray-500">(Completed/In Progress)</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 reveal-element">
+                    <!-- Tech ID Card -->
+                    <div
+                        class="relative bg-black/40 backdrop-blur-md border border-gray-800 p-8 rounded-lg bat-card overflow-hidden">
+                        <div class="absolute top-6 right-6">
+                            <img src="identity-icon.png" alt="ID Profile"
+                                class="w-16 h-16 rounded object-cover border border-gray-700 shadow-[0_0_10px_rgba(255,215,0,0.2)]">
+                        </div>
+                        <h3 class="font-bebas text-3xl text-white mb-4 flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-fingerprint">
+                                <path d="M12 11a2 2 0 1 1-2 2 2 2 0 0 1 2-2Z" />
+                                <path d="M16 11a4 4 0 1 0-8 0" />
+                                <path d="M20 11a8 8 0 1 0-16 0" />
+                                <path d="M12 21a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2Z" />
+                                <path d="M12 17a6 6 0 1 0-6-6" />
+                                <path d="M12 21a10 10 0 1 0-10-10" />
+                            </svg>
+                            Identity verified
+                        </h3>
+                        <ul class="space-y-3 font-mono text-sm">
+                            <li class="flex"><span class="text-grit w-24">Alias:</span> <span
+                                    class="text-white">sai-subham</span></li>
+                            <li class="flex"><span class="text-grit w-24">Status:</span> <span class="text-white">B.Tech
+                                    CSE Student</span></li>
+                            <li class="flex"><span class="text-grit w-24">Location:</span> <span
+                                    class="text-white">Bhubaneswar, Odisha</span></li>
+                            <li class="flex"><span class="text-grit w-24">Email:</span> <a
+                                    href="mailto:saisubhamsahoo@yahoo.com"
+                                    class="text-gray-400 hover:text-white transition-colors break-all">saisubhamsahoo@yahoo.com</a>
+                            </li>
+                        </ul>
+                        <div class="mt-8 border-t border-gray-800 pt-6 grid grid-cols-3 gap-4">
+                            <a href="https://github.com/sai-subham" target="_blank"
+                                class="bg-black/50 border border-gray-800 p-3 rounded bat-card text-center text-gray-400 hover:text-white transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="mx-auto mb-2 group-hover:stroke-grit">
+                                    <path
+                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                                </svg>
+                                <span class="text-xs uppercase tracking-widest block">GitHub</span>
+                            </a>
+                            <a href="https://in.linkedin.com/in/sai-subham-sahoo-100bb931b" target="_blank"
+                                class="bg-black/50 border border-gray-800 p-3 rounded bat-card text-center text-gray-400 hover:text-white transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="mx-auto mb-2 group-hover:stroke-grit">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect width="4" height="12" x="2" y="9" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                                <span class="text-xs uppercase tracking-widest block">LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/saisubh_" target="_blank"
+                                class="bg-black/50 border border-gray-800 p-3 rounded bat-card text-center text-gray-400 hover:text-white transition-colors group">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="mx-auto mb-2 group-hover:stroke-grit">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                                <span class="text-xs uppercase tracking-widest block">Insta</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+            <h2 class="font-bebas text-5xl md:text-7xl text-white mb-2 tracking-wide text-center reveal-element">
+                Encrypted <span class="text-grit">Bat-Files</span></h2>
+            <p class="text-center text-gray-500 text-sm tracking-widest uppercase mb-16 reveal-element">Decrypting
+                GitHub Repositories...</p>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projects will be injected here via JS -->
+            </div>
+
+            <div class="mt-16 text-center reveal-element">
+                <a href="https://github.com/sai-subham" target="_blank"
+                    class="inline-block border-b border-grit text-white hover:text-grit pb-1 uppercase tracking-widest text-sm transition-colors">View
+                    All Files -></a>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 px-6 bg-slate/30 border-y border-gray-900 relative z-10">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="font-bebas text-5xl md:text-7xl text-white mb-16 tracking-wide reveal-element">Utility <span
+                        class="text-grit">Belt</span></h2>
+
+                <!-- Prism Layout Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-element">
+                    
+                    <!-- Frontend -->
+                    <div class="bat-card p-8 rounded-xl border border-gray-800/80 bg-gradient-to-br from-black/80 to-slate/40 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:border-grit/30 transition-all duration-500">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,215,0,0.05),_transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        
+                        <h3 class="font-bebas text-3xl text-left text-white mb-8 border-b border-gray-800/60 pb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-grit"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                Frontend
+                            </span>
+                            <span class="text-sm font-mono text-gray-600 tracking-widest uppercase">01</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            <!-- Items -->
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-html5-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">HTML5</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-css3-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">CSS3</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-javascript-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">JavaScript</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-react-original text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">React.js</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-tailwindcss-original text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="bat-card p-8 rounded-xl border border-gray-800/80 bg-gradient-to-br from-black/80 to-slate/40 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:border-grit/30 transition-all duration-500">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,215,0,0.05),_transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        
+                        <h3 class="font-bebas text-3xl text-left text-white mb-8 border-b border-gray-800/60 pb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-grit"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>
+                                Backend
+                            </span>
+                            <span class="text-sm font-mono text-gray-600 tracking-widest uppercase">02</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-nodejs-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">Node.js</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-mysql-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Programming -->
+                    <div class="bat-card p-8 rounded-xl border border-gray-800/80 bg-gradient-to-br from-black/80 to-slate/40 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:border-grit/30 transition-all duration-500">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,215,0,0.05),_transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        
+                        <h3 class="font-bebas text-3xl text-left text-white mb-8 border-b border-gray-800/60 pb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-grit"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                Programming
+                            </span>
+                            <span class="text-sm font-mono text-gray-600 tracking-widest uppercase">03</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-c-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">C</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-java-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">Java</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-python-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors">Python</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-8 h-8 fill-gray-500 group-hover/item:fill-grit transition-colors mb-3"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125 2.513 5.2 5.2 0 0 0 1.062 2.362 5.331 5.331 0 0 0 2.107 1.657 5.281 5.281 0 0 0 2.656.326 5.302 5.302 0 0 0 2.37-.966l.166-.113.165-.113a1.373 1.373 0 0 0 .178-1.95 1.376 1.376 0 0 0-1.947-.179l-.113.084-.112.085a2.535 2.535 0 0 1-2.585-.195 2.627 2.627 0 0 1-1.042-1.743 2.564 2.564 0 0 1 .494-2.072 2.613 2.613 0 0 1 1.705-1.002 2.535 2.535 0 0 1 2.213.626l4.28 4.015a1.376 1.376 0 0 0 1.95-.046 1.376 1.376 0 0 0-.046-1.95L9.67 12.35l4.382-4.686a1.376 1.376 0 0 0-.046-1.95 1.376 1.376 0 0 0-1.95.046L7.674 10.45l2.43 2.28 4.38-4.687a3.832 3.832 0 0 1 2.72-1.12h.023a3.81 3.81 0 0 1 2.7 1.134l2.677 2.868a1.376 1.376 0 0 0 1.95.046 1.376 1.376 0 0 0 .046-1.95l-2.677-2.867A6.568 6.568 0 0 0 17.252 4.1h-.04a6.6 6.6 0 0 0-4.685 1.93L8.145 10.71l-1.025-.964 4.542-4.86L16.22 0z"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">LeetCode</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-8 h-8 fill-gray-500 group-hover/item:fill-grit transition-colors mb-3"><path d="M11.983 24l-9.043-5.23V8.312l9.043-5.23 9.043 5.23v10.458zm-7.66-6.027l7.66 4.43 7.66-4.43V9.112l-7.66-4.43-7.66 4.43zM14.52 14.55l-2.544-2.55-2.544 2.55-1.986-1.99L10 10.01 7.446 7.45l1.986-1.99L12 8.01l2.568-2.55 1.986 1.99-2.544 2.56 2.544 2.55-1.986 1.99h-.048z"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">HackerRank</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Agents & Tools -->
+                    <div class="bat-card p-8 rounded-xl border border-gray-800/80 bg-gradient-to-br from-black/80 to-slate/40 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden group hover:border-grit/30 transition-all duration-500">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,215,0,0.05),_transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        
+                        <h3 class="font-bebas text-3xl text-left text-white mb-8 border-b border-gray-800/60 pb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-grit"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                AI Agents
+                            </span>
+                            <span class="text-sm font-mono text-gray-600 tracking-widest uppercase">04</span>
+                        </h3>
+                        
+                        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-8 h-8 fill-gray-500 group-hover/item:fill-grit transition-colors mb-3"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.073zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.0993 3.8558L12.5973 8.3829V6.0505a.0804.0804 0 0 1 .038-.052l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66v5.5826a.7948.7948 0 0 1-.3927.6813l-4.7783 2.7582-.1419-.0804zm-1.072-8.566l-4.783-2.7582a.7712.7712 0 0 0-.7806 0L5.962 3.8057v-2.3325a.0804.0804 0 0 1 .0332-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM12 10.4217L9.932 9.2272l2.068-1.1923 2.068 1.1923L12 10.4217z"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">ChatGPT</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 stroke-gray-500 group-hover/item:stroke-grit transition-colors mb-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">Gemini</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 stroke-gray-500 group-hover/item:stroke-grit transition-colors mb-3"><path d="M12 2v20M17 5l-10 14M7 5l10 14"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">Claude</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 stroke-gray-500 group-hover/item:stroke-grit transition-colors mb-3"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">Antigravity</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-4 border border-gray-800/40 rounded bg-black/40 hover:bg-gray-800/50 hover:border-grit/50 transition-colors group/item">
+                                <i class="devicon-vscode-plain text-3xl text-gray-500 group-hover/item:text-grit transition-colors mb-3"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-gray-400 group-hover/item:text-white transition-colors mt-1">VS Code</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 px-6 max-w-4xl mx-auto relative z-10">
+            <h2 class="font-bebas text-5xl md:text-7xl text-white mb-16 tracking-wide text-center reveal-element">
+                Mission <span class="text-grit">Log</span></h2>
+
+            <div class="relative border-l border-gray-800 ml-4 md:ml-0 md:pl-0 space-y-12">
+                <!-- Timeline items -->
+                <div class="relative pl-8 md:pl-0 reveal-element">
+                    <div
+                        class="md:hidden absolute w-4 h-4 bg-grit rounded-full -left-[9px] top-1 shadow-[0_0_10px_rgba(255,215,0,0.8)]">
+                    </div>
+                    <div class="md:flex md:items-start md:justify-between w-full">
+                        <div class="md:w-1/3 mb-4 md:mb-0 md:text-right md:pr-8 relative">
+                            <span class="text-grit font-bold">2024 - Present</span>
+                            <div
+                                class="hidden md:block absolute w-4 h-4 bg-grit rounded-full -right-[8px] top-1 shadow-[0_0_10px_rgba(255,215,0,0.8)] z-10 border border-black">
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 md:pl-8">
+                            <h3 class="text-2xl font-bebas text-white">Computer Science Engineering Student</h3>
+                            <span class="text-sm text-gray-500 mb-2 block uppercase tracking-widest">XIM University,
+                                Odisha</span>
+                            <p class="text-gray-400 text-sm">Strengthening core knowledge in Data Structures, DBMS,
+                                Operating Systems, and Computer Networks. Actively building projects and preparing for
+                                real-world software development roles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-6 max-w-4xl mx-auto relative z-10">
+            <div
+                class="bg-black/60 backdrop-blur-md border border-gray-800 p-8 md:p-12 rounded-lg bat-card reveal-element relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-grit/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <h2 class="font-bebas text-5xl md:text-7xl text-white mb-4 tracking-wide text-center">The <span
+                        class="text-grit">Bat-Signal</span></h2>
+                <p class="text-center text-gray-400 mb-10 max-w-lg mx-auto">Have a mission for me? Send an encrypted
+                    transmission below. I monitor all frequencies.</p>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Alias
+                                (Name)</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full bg-slate/50 border border-gray-700 rounded px-4 py-3 text-white focus:outline-none focus:border-grit transition-colors placeholder-gray-600"
+                                placeholder="Bruce Wayne">
+                        </div>
+                        <div>
+                            <label for="email"
+                                class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Frequency
+                                (Email)</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full bg-slate/50 border border-gray-700 rounded px-4 py-3 text-white focus:outline-none focus:border-grit transition-colors placeholder-gray-600"
+                                placeholder="bruce@wayne.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message"
+                            class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Transmission
+                            (Message)</label>
+                        <textarea id="message" name="message" required rows="5"
+                            class="w-full bg-slate/50 border border-gray-700 rounded px-4 py-3 text-white focus:outline-none focus:border-grit transition-colors placeholder-gray-600 resize-none"
+                            placeholder="We need your help..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit"
+                            class="inline-block w-full md:w-auto border border-grit text-grit px-12 py-4 uppercase tracking-widest text-sm hover:bg-grit hover:text-noir transition-all duration-300 shadow-[0_0_10px_rgba(255,215,0,0.2)] hover:shadow-[0_0_20px_rgba(255,215,0,0.5)] font-bold">
+                            Transmit Signal
+                        </button>
+                    </div>
+                </form>
+                <div id="form-status" class="mt-6 text-center text-sm font-bold tracking-widest hidden"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black py-8 border-t border-gray-900 text-center relative z-10">
+        <p class="text-gray-600 text-sm uppercase tracking-widest">© 2026 Sai Subham. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+                publicKey: "9zNG2CpeuDpjq9Igs",
+            });
+        })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
