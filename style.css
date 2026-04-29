@@ -66,6 +66,104 @@ a, button, input, textarea, .bat-card {
     border-color: rgba(255, 215, 0, 0.8);
 }
 
+/* Skill Card Animations */
+.group\/item {
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease,
+                background 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.group\/item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.group\/item:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5),
+                0 0 15px rgba(255, 215, 0, 0.15);
+}
+
+.group\/item:hover::before {
+    opacity: 1;
+}
+
+/* Icon bounce on skill card hover */
+.group\/item:hover i,
+.group\/item:hover svg {
+    animation: iconPulse 0.5s ease forwards;
+}
+
+@keyframes iconPulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25) rotate(-5deg); }
+    70% { transform: scale(0.95) rotate(3deg); }
+    100% { transform: scale(1.1) rotate(0deg); }
+}
+
+/* Staggered entrance for skill cards when scrolled into view */
+.reveal-element .group\/item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: skillFadeIn 0.5s ease forwards;
+}
+
+.reveal-element .group\/item:nth-child(1) { animation-delay: 0.05s; }
+.reveal-element .group\/item:nth-child(2) { animation-delay: 0.1s; }
+.reveal-element .group\/item:nth-child(3) { animation-delay: 0.15s; }
+.reveal-element .group\/item:nth-child(4) { animation-delay: 0.2s; }
+.reveal-element .group\/item:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes skillFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Social Card Animations */
+.social-card {
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease,
+                background 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.social-card:hover {
+    transform: translateY(-6px) scale(1.08) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6),
+                0 0 18px rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.4) !important;
+}
+
+.social-card:hover::after {
+    opacity: 1;
+}
+
+.social-card:hover svg {
+    animation: iconPulse 0.5s ease forwards;
+}
+
 /* Glitch Effect */
 .glitch-wrapper {
     position: relative;
